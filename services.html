@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning Services | PureHome</title>
+    <meta name="description"
+        content="Explore our premium home cleaning services including regular cleaning, deep cleaning, move-in/out, and specialized room cleaning.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' },
+                        teal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 antialiased selection:bg-teal-500 selection:text-white transition-colors duration-300">
+
+    <!-- Header -->
+    <header
+        class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-600/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-hands-bubbles text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-xl tracking-tight text-slate-900 dark:text-white">Pure<span
+                        class="text-teal-600">Home</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Home
+                    1</a>
+                <a href="home-2.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Home
+                    2</a>
+                <a href="about.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">About</a>
+                <a href="services.html" class="font-medium text-teal-600 dark:text-teal-400">Services</a>
+                <a href="pricing.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Pricing</a>
+                <a href="contact.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Contact</a>
+                <a href="dashboard.html"
+                    class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Dashboard</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle"
+                    class="p-2 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                    aria-label="Toggle Dark Mode">
+                    <i id="theme-icon-dark" class="fa-solid fa-moon hidden text-lg"></i>
+                    <i id="theme-icon-light" class="fa-solid fa-sun text-lg"></i>
+                </button>
+                <button id="rtl-toggle"
+                    class="p-2 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                    aria-label="Toggle RTL">
+                    <i class="fa-solid fa-arrow-right-arrow-left text-lg"></i>
+                </button>
+                <a href="signup.html"
+                    class="hidden md:flex items-center gap-2 bg-slate-900 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-lg shadow-slate-900/20 dark:shadow-teal-900/30 hover:-translate-y-0.5">Sign
+                    Up</a>
+
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
+                    <i id="menu-icon-open" class="fa-solid fa-bars text-2xl"></i>
+                    <i id="menu-icon-close" class="fa-solid fa-xmark text-2xl hidden"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 absolute w-full left-0 top-full shadow-xl">
+            <div class="px-4 py-6 space-y-4 flex flex-col">
+                <a href="index.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Home 1</a>
+                <a href="home-2.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Home 2</a>
+                <a href="about.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">About</a>
+                <a href="services.html"
+                    class="font-medium text-teal-600 p-2 rounded-lg bg-teal-50 dark:bg-teal-900/20">Services</a>
+                <a href="pricing.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Pricing</a>
+                <a href="contact.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Contact</a>
+                <a href="dashboard.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Dashboard</a>
+                <a href="signup.html"
+                    class="text-center bg-teal-600 text-white px-5 py-3 rounded-xl font-medium mt-2 block">Sign Up</a>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        <!-- Header Section -->
+        <section class="relative overflow-hidden py-20 lg:py-32 border-b border-slate-200 dark:border-slate-800">
+            <!-- Background Image -->
+            <div class="absolute inset-0">
+                <div class="absolute inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[2px] z-10"></div>
+                <img src="https://images.pexels.com/photos/6195121/pexels-photo-6195121.jpeg"
+                    alt="Pristine modern living room" class="w-full h-full object-cover">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+                <h1 class="font-heading text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">Our
+                    Cleaning Services</h1>
+                <p class="text-lg text-slate-700 dark:text-slate-300 max-w-2xl mx-auto font-medium">From light
+                    maintenance to deep restorative cleans, we have a service tailored to perfectly fit your home's
+                    needs.</p>
+
+                <!-- Filter Tabs -->
+                <div
+                    class="mt-10 inline-flex flex-wrap justify-center gap-2 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                    <button
+                        class="px-6 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 font-bold shadow-sm transition-all">All
+                        Services</button>
+                    <button
+                        class="px-6 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700 font-medium transition-all">Standard</button>
+                    <button
+                        class="px-6 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700 font-medium transition-all">Deep
+                        Clean</button>
+                    <button
+                        class="px-6 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700 font-medium transition-all">Specialized</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-20 bg-slate-50 dark:bg-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Service Card 1 -->
+                    <div
+                        class="flex flex-col group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/4108711/pexels-photo-4108711.jpeg"
+                                alt="Regular House Cleaning"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Regular
+                                    Cleaning</h3>
+                                <span
+                                    class="bg-teal-50 dark:bg-teal-900/30 text-teal-600 text-xs font-bold px-3 py-1 rounded-full">Popular</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">A comprehensive surface
+                                clean that keeps your home fresh and tidy on a regular basis.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Dusting all accessible
+                                        surfaces</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Wiping down exterior
+                                        appliances</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Vacuuming and mopping
+                                        floors</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Basic bathroom &
+                                        kitchen sanitation</span></li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                                    <span class="font-bold text-lg text-slate-900 dark:text-white">$89</span>
+                                </div>
+                                <a href="#"
+                                    class="open-booking-modal bg-slate-900 hover:bg-teal-600 dark:bg-white dark:hover:bg-teal-500 text-white dark:text-slate-900 px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="flex flex-col group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-teal-500/30 relative hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full"
+                        style="transition-delay: 100ms;">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop"
+                                alt="Deep Cleaning"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Deep Cleaning
+                                </h3>
+                                <span
+                                    class="bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-full">Recommended</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">A top-to-bottom
+                                meticulous clean. Perfect for spring cleaning or when you haven't had a professional
+                                clean recently.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Everything in Regular
+                                        Cleaning</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Inside oven &
+                                        refrigerator</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Baseboards & door
+                                        frames</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Interior window
+                                        glass</span></li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                                    <span class="font-bold text-lg text-slate-900 dark:text-white">$149</span>
+                                </div>
+                                <a href="#"
+                                    class="open-booking-modal bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="flex flex-col group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full"
+                        style="transition-delay: 200ms;">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop"
+                                alt="Kitchen Cleaning"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Kitchen
+                                    Sanitize</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">A heavy-duty focused
+                                cleaning of your kitchen area. Removes grease, grime, and built-up food residue.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Degreasing stove &
+                                        hood</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Inside all cabinets &
+                                        drawers</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Appliance deep
+                                        clean</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Grout scrubbing</span>
+                                </li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                                    <span class="font-bold text-lg text-slate-900 dark:text-white">$79</span>
+                                </div>
+                                <a href="#"
+                                    class="open-booking-modal bg-slate-900 hover:bg-teal-600 dark:bg-white dark:hover:bg-teal-500 text-white dark:text-slate-900 px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div
+                        class="flex flex-col group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?q=80&w=800&auto=format&fit=crop"
+                                alt="Bathroom Sparkle"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Bathroom
+                                    Sparkle</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">Eradicate soap scum,
+                                mold, and mildew. We sanitize every square inch of your bathrooms.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Shower & tub
+                                        descaling</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Toilet deep
+                                        sanitation</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Mirror & glass
+                                        polishing</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Tile & grout
+                                        scrubbing</span></li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                                    <span class="font-bold text-lg text-slate-900 dark:text-white">$69</span>
+                                </div>
+                                <a href="#"
+                                    class="open-booking-modal bg-slate-900 hover:bg-teal-600 dark:bg-white dark:hover:bg-teal-500 text-white dark:text-slate-900 px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="flex flex-col group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full"
+                        style="transition-delay: 100ms;">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop"
+                                alt="Move In/Out Cleaning"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Move-In /
+                                    Move-Out</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">Ensure you get your
+                                deposit back or walk into a pristine new home. We cover completely empty spaces.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Inside all empty
+                                        closets/drawers</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Spot cleaning
+                                        walls</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Blind & shutter
+                                        dusting</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Complete top-to-bottom
+                                        clean</span></li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                                    <span class="font-bold text-lg text-slate-900 dark:text-white">$199</span>
+                                </div>
+                                <a href="#"
+                                    class="open-booking-modal bg-slate-900 hover:bg-teal-600 dark:bg-white dark:hover:bg-teal-500 text-white dark:text-slate-900 px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 6 -->
+                    <div class="flex flex-col group bg-teal-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-teal-200 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal h-full"
+                        style="transition-delay: 200ms;">
+                        <div class="h-56 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-teal-900/40 z-10 flex items-center justify-center">
+                                <i class="fa-solid fa-arrows-rotate text-5xl text-white opacity-80"></i>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?q=80&w=800&auto=format&fit=crop"
+                                alt="Recurring Cleaning"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Recurring
+                                    Services</h3>
+                                <span
+                                    class="bg-teal-200 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs font-bold px-3 py-1 rounded-full">Save
+                                    up to 20%</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm flex-grow">Set your home cleaning
+                                on autopilot. Weekly, bi-weekly, or monthly plans tailored to your life.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Consistent
+                                        same-cleaner scheduling</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Priority support &
+                                        booking</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Flexible reschedule
+                                        options</span></li>
+                                <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"><i
+                                        class="fa-solid fa-check text-teal-600 mt-0.5"></i> <span>Significant recurring
+                                        discounts</span></li>
+                            </ul>
+                            <div
+                                class="mt-auto pt-6 border-t border-teal-100 dark:border-slate-700 flex items-center justify-between">
+                                <a href="pricing.html"
+                                    class="block text-center w-full bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors text-sm">View
+                                    Subscription Plans</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Now Banner -->
+        <section class="py-20 bg-teal-600 dark:bg-teal-700 relative overflow-hidden mt-12">
+            <div class="absolute inset-0 opacity-10">
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl transform translate-x-1/2 -translate-y-1/2">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 w-96 h-96 bg-slate-900 rounded-full mix-blend-overlay filter blur-3xl transform -translate-x-1/2 translate-y-1/2">
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold text-white mb-6">Ready for a cleaner home?</h2>
+                <p class="text-teal-100 text-lg mb-10 max-w-2xl mx-auto">Book your premium cleaning service today and
+                    let our professionals handle the mess. Instantly view pricing and schedule your appointment online.
+                </p>
+                <a href="#"
+                    class="open-booking-modal inline-flex items-center gap-2 bg-white text-teal-700 hover:bg-slate-50 px-8 py-4 rounded-xl font-bold text-lg shadow-xl transition-all hover:-translate-y-1">
+                    Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Same as Home 1) -->
+    <footer class="bg-slate-900 pt-20 pb-10 border-t border-slate-800">
+        <!-- Reused Footer Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-teal-500 text-white flex items-center justify-center"><i
+                                class="fa-solid fa-hands-bubbles"></i></div>
+                        <span class="font-heading font-bold text-xl tracking-tight text-white">Pure<span
+                                class="text-teal-500">Home</span></span>
+                    </a>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Premium residential cleaning and housekeeping
+                        services dedicated to giving you back your free time.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="index.html"
+                                class="text-slate-400 hover:text-teal-400 transition-colors text-sm">Home</a></li>
+                        <li><a href="about.html"
+                                class="text-slate-400 hover:text-teal-400 transition-colors text-sm">About Us</a></li>
+                        <li><a href="services.html"
+                                class="text-slate-400 hover:text-teal-400 transition-colors text-sm">Services</a></li>
+                        <li><a href="pricing.html"
+                                class="text-slate-400 hover:text-teal-400 transition-colors text-sm">Pricing</a></li>
+                        <li><a href="dashboard.html"
+                                class="text-slate-400 hover:text-teal-400 transition-colors text-sm">Customer
+                                Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6">Contact</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li class="flex items-start gap-3"><i
+                                class="fa-solid fa-phone mt-1 text-teal-500"></i><span>(555) 123-4567</span></li>
+                        <li class="flex items-start gap-3"><i
+                                class="fa-solid fa-envelope mt-1 text-teal-500"></i><span>hello@purehome.com</span></li>
+                        <li class="flex items-start gap-3"><i
+                                class="fa-solid fa-location-dot mt-1 text-teal-500"></i><span>Serving the Greater Metro
+                                Area<br>Available Mon-Sat, 8am-6pm</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-teal-500 hover:text-white transition-all"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-teal-500 hover:text-white transition-all"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-teal-500 hover:text-white transition-all"><i
+                                class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">© 2026 PureHome Cleaning Services. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-500 hover:text-slate-300 text-sm">Privacy Policy</a>
+                    <a href="#" class="text-slate-500 hover:text-slate-300 text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal Placeholders -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+        <div class="flex items-center justify-center min-h-screen px-4 text-center">
+            <div
+                class="relative bg-white dark:bg-slate-900 rounded-2xl p-8 max-w-sm w-full border border-slate-200 dark:border-slate-700 shadow-2xl">
+                <button id="close-booking-modal"
+                    class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+                <div
+                    class="w-16 h-16 bg-teal-100 dark:bg-teal-900/30 text-teal-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-2">Book Your Cleaning</h3>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">Please log in to your dashboard to complete
+                    your booking online.</p>
+                <a href="login.html"
+                    class="block w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl transition-colors">Go
+                    to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+
+</html>

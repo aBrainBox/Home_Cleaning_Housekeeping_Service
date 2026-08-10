@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | PureHome</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' },
+                        teal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 antialiased selection:bg-teal-500 selection:text-white transition-colors duration-300">
+
+    <!-- Mobile Top Bar -->
+    <div class="lg:hidden fixed top-0 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 z-40 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 group">
+            <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center">
+                <i class="fa-solid fa-hands-bubbles text-sm"></i>
+            </div>
+            <span class="font-heading font-bold text-lg text-slate-900 dark:text-white">Pure<span class="text-teal-600">Home</span></span>
+        </div>
+        <button id="mobile-sidebar-toggle" class="text-slate-600 dark:text-slate-300 p-2 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+        <!-- Sidebar Header -->
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-hands-bubbles text-sm"></i>
+                </div>
+                <span class="font-heading font-bold text-xl text-slate-900 dark:text-white">Pure<span class="text-teal-600">Home</span></span>
+            </a>
+            <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar User -->
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-400 flex items-center justify-center font-bold font-heading">
+                    JD
+                </div>
+                <div>
+                    <p class="font-bold text-sm text-slate-900 dark:text-white leading-none">John Doe</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Premium Member</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400 transition-colors" data-target="tab-overview">
+                <i class="fa-solid fa-gauge w-5 text-center"></i> Dashboard
+            </a>
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-colors" data-target="tab-book">
+                <i class="fa-solid fa-calendar-plus w-5 text-center"></i> Book Cleaning
+            </a>
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-colors" data-target="tab-upcoming">
+                <i class="fa-solid fa-clock w-5 text-center"></i> Upcoming Booking
+            </a>
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-colors" data-target="tab-history">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Booking History
+            </a>
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-colors" data-target="tab-payments">
+                <i class="fa-solid fa-credit-card w-5 text-center"></i> Payments
+            </a>
+            <a href="#" class="dashboard-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-colors" data-target="tab-profile">
+                <i class="fa-solid fa-user w-5 text-center"></i> Profile
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4 px-2">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Dark Mode</span>
+                <button id="theme-toggle" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400">
+                    <i id="theme-icon-dark" class="fa-solid fa-moon hidden"></i>
+                    <i id="theme-icon-light" class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-between mb-4 px-2">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">RTL Mode</span>
+                <button id="rtl-toggle" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400">
+                    <i class="fa-solid fa-language"></i>
+                </button>
+            </div>
+            <a href="login.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:pl-64 min-h-screen pt-14 lg:pt-0 pb-12">
+        <div class="p-4 sm:p-8 max-w-6xl mx-auto">
+            
+            <!-- Tab: Overview -->
+            <div id="tab-overview" class="dashboard-tab block">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Welcome back, John! 👋</h1>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1">Here is what's happening with your home cleaning.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">Upcoming Cleaning</h3>
+                            <div class="w-8 h-8 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-calendar"></i></div>
+                        </div>
+                        <p class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Oct 12</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Standard • 10:00 AM</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Booking</h3>
+                            <div class="w-8 h-8 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-spinner"></i></div>
+                        </div>
+                        <p class="font-heading text-2xl font-bold text-slate-900 dark:text-white">In Progress</p>
+                        <p class="text-xs text-amber-600 mt-1">Cleaner is at your home</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">Completed</h3>
+                            <div class="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-check"></i></div>
+                        </div>
+                        <p class="font-heading text-2xl font-bold text-slate-900 dark:text-white">12</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Total cleanings</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Payments</h3>
+                            <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-dollar-sign"></i></div>
+                        </div>
+                        <p class="font-heading text-2xl font-bold text-slate-900 dark:text-white">$1,152</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lifetime spent</p>
+                    </div>
+                </div>
+
+                <!-- Real-time Tracker -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
+                    <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-heading text-lg font-bold text-slate-900 dark:text-white">Today's Appointment Tracker</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Deep Cleaning • 123 Main St</p>
+                        </div>
+                        <button id="simulate-tracker-btn" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg font-medium transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Simulate Progress
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 sm:p-10">
+                        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between relative">
+                            <!-- Desktop Line connecting steps -->
+                            <div class="hidden sm:block absolute top-6 left-8 right-8 h-1 bg-slate-200 dark:bg-slate-700 z-0"></div>
+                            
+                            <!-- Steps -->
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 mb-6 sm:mb-0 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center border-4 border-white dark:border-slate-900 shadow-sm flex-shrink-0 relative">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="hidden sm:block step-line absolute top-6 left-1/2 w-full h-1 bg-teal-500 z-[-1]"></div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-teal-700 dark:text-teal-400">Confirmed</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">8:00 AM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 mb-6 sm:mb-0 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center border-4 border-white dark:border-slate-900 shadow-sm flex-shrink-0 relative">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="hidden sm:block step-line absolute top-6 left-1/2 w-full h-1 bg-teal-500 z-[-1]"></div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-teal-700 dark:text-teal-400">Assigned</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Sarah J.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 mb-6 sm:mb-0 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center border-4 border-white dark:border-slate-900 shadow-sm flex-shrink-0 relative">
+                                    <div class="pulse-ring absolute inset-0"></div>
+                                    <i class="fa-solid fa-car"></i>
+                                </div>
+                                <div class="hidden sm:block step-line absolute top-6 left-1/2 w-full h-1 bg-slate-200 dark:bg-slate-700 z-[-1]"></div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-teal-700 dark:text-teal-400">On the Way</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">ETA: 9:45 AM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 mb-6 sm:mb-0 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-slate-200 dark:border-slate-700 flex-shrink-0 relative">
+                                    <i class="fa-solid fa-door-open"></i>
+                                </div>
+                                <div class="hidden sm:block step-line absolute top-6 left-1/2 w-full h-1 bg-slate-200 dark:bg-slate-700 z-[-1]"></div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">Arrived</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Pending</p>
+                                </div>
+                            </div>
+
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 mb-6 sm:mb-0 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-slate-200 dark:border-slate-700 flex-shrink-0 relative">
+                                    <i class="fa-solid fa-spray-can-sparkles"></i>
+                                </div>
+                                <div class="hidden sm:block step-line absolute top-6 left-1/2 w-full h-1 bg-slate-200 dark:bg-slate-700 z-[-1]"></div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">In Progress</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Pending</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-step relative z-10 flex flex-row sm:flex-col items-center gap-4 sm:gap-2 w-full sm:w-1/5">
+                                <div class="step-icon w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-slate-200 dark:border-slate-700 flex-shrink-0 relative">
+                                    <i class="fa-solid fa-flag-checkered"></i>
+                                </div>
+                                <div class="text-left sm:text-center">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">Completed</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Pending</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cleaner Info Card -->
+                        <div class="mt-10 bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm" alt="Cleaner">
+                                <div>
+                                    <h5 class="font-bold text-slate-900 dark:text-white text-sm">Sarah Jenkins</h5>
+                                    <div class="flex items-center gap-1 text-xs text-slate-500">
+                                        <i class="fa-solid fa-star text-yellow-400"></i> 4.9 (124 reviews)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="w-10 h-10 rounded-full bg-white dark:bg-slate-700 shadow-sm text-teal-600 hover:bg-teal-50 dark:hover:bg-slate-600 flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-message"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-white dark:bg-slate-700 shadow-sm text-teal-600 hover:bg-teal-50 dark:hover:bg-slate-600 flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Book Cleaning -->
+            <div id="tab-book" class="dashboard-tab hidden">
+                <div class="mb-8">
+                    <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Book a Cleaning</h1>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1">Schedule your next appointment in seconds.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <form class="space-y-8">
+                            <!-- Service Type -->
+                            <div>
+                                <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-4">1. Select Service</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <label class="relative flex flex-col p-4 cursor-pointer rounded-2xl border border-teal-500 bg-teal-50/50 dark:bg-teal-900/20 shadow-sm focus:outline-none">
+                                        <input type="radio" name="service_type" value="standard" class="sr-only" checked>
+                                        <span class="font-bold text-slate-900 dark:text-white mb-1">Standard Cleaning</span>
+                                        <span class="text-sm text-slate-500 dark:text-slate-400">Regular maintenance</span>
+                                        <i class="fa-solid fa-circle-check absolute top-4 right-4 text-teal-600"></i>
+                                    </label>
+                                    <label class="relative flex flex-col p-4 cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-teal-300 shadow-sm focus:outline-none transition-colors">
+                                        <input type="radio" name="service_type" value="deep" class="sr-only">
+                                        <span class="font-bold text-slate-900 dark:text-white mb-1">Deep Cleaning</span>
+                                        <span class="text-sm text-slate-500 dark:text-slate-400">Top-to-bottom scrub</span>
+                                    </label>
+                                    <label class="relative flex flex-col p-4 cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-teal-300 shadow-sm focus:outline-none transition-colors">
+                                        <input type="radio" name="service_type" value="move" class="sr-only">
+                                        <span class="font-bold text-slate-900 dark:text-white mb-1">Move In/Out</span>
+                                        <span class="text-sm text-slate-500 dark:text-slate-400">For empty homes</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Frequency -->
+                            <div>
+                                <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-4">2. Choose Frequency</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                    <label class="relative text-center p-3 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-300 transition-colors">
+                                        <input type="radio" name="frequency" value="once" class="sr-only">
+                                        <span class="font-medium text-sm text-slate-700 dark:text-slate-300">One-Time</span>
+                                    </label>
+                                    <label class="relative text-center p-3 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-300 transition-colors">
+                                        <input type="radio" name="frequency" value="weekly" class="sr-only">
+                                        <span class="font-medium text-sm text-slate-700 dark:text-slate-300">Weekly <span class="block text-xs text-teal-600 mt-1">-20%</span></span>
+                                    </label>
+                                    <label class="relative text-center p-3 cursor-pointer rounded-xl border border-teal-500 bg-teal-50/50 dark:bg-teal-900/20 transition-colors">
+                                        <input type="radio" name="frequency" value="biweekly" class="sr-only" checked>
+                                        <span class="font-medium text-sm text-slate-900 dark:text-white">Bi-Weekly <span class="block text-xs text-teal-600 mt-1">-15%</span></span>
+                                    </label>
+                                    <label class="relative text-center p-3 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-300 transition-colors">
+                                        <input type="radio" name="frequency" value="monthly" class="sr-only">
+                                        <span class="font-medium text-sm text-slate-700 dark:text-slate-300">Monthly <span class="block text-xs text-teal-600 mt-1">-10%</span></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Home Size & Date -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-4">3. Home Details</h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between border border-slate-200 dark:border-slate-700 rounded-xl p-3 px-4">
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Bedrooms</span>
+                                            <div class="flex items-center gap-3">
+                                                <button type="button" class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200">-</button>
+                                                <span class="font-bold text-slate-900 dark:text-white w-4 text-center">2</span>
+                                                <button type="button" class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between border border-slate-200 dark:border-slate-700 rounded-xl p-3 px-4">
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Bathrooms</span>
+                                            <div class="flex items-center gap-3">
+                                                <button type="button" class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200">-</button>
+                                                <span class="font-bold text-slate-900 dark:text-white w-4 text-center">2</span>
+                                                <button type="button" class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-4">4. Date & Time</h3>
+                                    <div class="space-y-4">
+                                        <input type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                                        <select class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm appearance-none">
+                                            <option>8:00 AM - Arrival window</option>
+                                            <option>10:00 AM - Arrival window</option>
+                                            <option>1:00 PM - Arrival window</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+                                <div>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Total Price</p>
+                                    <p class="font-heading text-3xl font-extrabold text-slate-900 dark:text-white">$102.00</p>
+                                </div>
+                                <button type="button" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 px-8 rounded-xl transition-all shadow-lg hover:-translate-y-0.5">
+                                    Confirm Booking
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: History (Used for both Upcoming and History for simplicity in layout) -->
+            <div id="tab-history" class="dashboard-tab hidden">
+                <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Booking History</h1>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1">Review your past cleanings and invoices.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 font-medium">
+                                <tr>
+                                    <th class="px-6 py-4">Service</th>
+                                    <th class="px-6 py-4">Date</th>
+                                    <th class="px-6 py-4">Cleaner</th>
+                                    <th class="px-6 py-4">Status</th>
+                                    <th class="px-6 py-4">Amount</th>
+                                    <th class="px-6 py-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Standard Cleaning</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Sep 28, 2026</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop" class="w-6 h-6 rounded-full" alt="avatar"> Sarah J.
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">Completed</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-900 dark:text-white font-medium">$96.00</td>
+                                    <td class="px-6 py-4"><button class="text-teal-600 hover:underline font-medium">Receipt</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Standard Cleaning</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Sep 14, 2026</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop" class="w-6 h-6 rounded-full" alt="avatar"> Sarah J.
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">Completed</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-900 dark:text-white font-medium">$96.00</td>
+                                    <td class="px-6 py-4"><button class="text-teal-600 hover:underline font-medium">Receipt</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Deep Cleaning</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Aug 01, 2026</td>
+                                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs">M</div> Mike T.
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">Completed</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-900 dark:text-white font-medium">$144.00</td>
+                                    <td class="px-6 py-4"><button class="text-teal-600 hover:underline font-medium">Receipt</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Tabs (Placeholder for functionality demonstration) -->
+            <div id="tab-upcoming" class="dashboard-tab hidden">
+                <div class="mb-8">
+                    <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Upcoming Bookings</h1>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1">Manage your future cleaning appointments.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+                    <div class="w-16 h-16 bg-teal-50 dark:bg-teal-900/30 text-teal-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-solid fa-calendar"></i></div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-2">Next appointment is Oct 12</h3>
+                    <p class="text-sm text-slate-500 mb-6">Standard Cleaning • 10:00 AM</p>
+                    <button class="text-teal-600 font-medium hover:underline">Reschedule</button>
+                </div>
+            </div>
+
+            <div id="tab-payments" class="dashboard-tab hidden">
+                <div class="mb-8">
+                    <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Payment Methods & History</h1>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1">Manage cards and view invoices.</p>
+                </div>
+                <!-- Payment method card -->
+                <div class="bg-slate-900 rounded-2xl p-6 text-white w-full sm:w-96 shadow-xl mb-8 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+                    <div class="flex justify-between items-center mb-8 relative z-10">
+                        <i class="fa-brands fa-cc-visa text-3xl"></i>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded">Default</span>
+                    </div>
+                    <div class="font-mono text-lg mb-2 tracking-widest relative z-10">•••• •••• •••• 4242</div>
+                    <div class="flex justify-between text-sm text-slate-300 relative z-10">
+                        <span>John Doe</span>
+                        <span>12/28</span>
+                    </div>
+                </div>
+                <p class="text-slate-500 text-sm">Invoices are available in the Booking History tab.</p>
+            </div>
+
+            <div id="tab-profile" class="dashboard-tab hidden">
+                <div class="mb-8">
+                    <h1 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Profile Settings</h1>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1">Update your details and preferences.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+                    <p class="text-slate-500">Profile form settings would go here.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

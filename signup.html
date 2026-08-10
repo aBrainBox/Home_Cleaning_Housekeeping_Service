@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | PureHome Cleaning</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' },
+                        teal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 antialiased selection:bg-teal-500 selection:text-white transition-colors duration-300">
+
+    <!-- Theme Toggle Fixed (Minimal) -->
+    <button id="theme-toggle" class="fixed top-6 right-6 z-50 p-3 bg-white dark:bg-slate-800 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full shadow-lg border border-slate-100 dark:border-slate-700" aria-label="Toggle Dark Mode">
+        <i id="theme-icon-dark" class="fa-solid fa-moon hidden text-lg"></i>
+        <i id="theme-icon-light" class="fa-solid fa-sun text-lg"></i>
+    </button>
+    <button id="rtl-toggle" class="fixed top-6 right-20 z-50 p-3 bg-white dark:bg-slate-800 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full shadow-lg border border-slate-100 dark:border-slate-700" aria-label="Toggle RTL">
+        <i class="fa-solid fa-arrow-right-arrow-left text-lg"></i>
+    </button>
+
+    <div class="flex min-h-screen">
+        
+        <!-- Center Form -->
+        <div class="w-full flex items-center justify-center p-4 sm:p-8">
+            <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-slate-700 shadow-2xl">
+                
+                <!-- Brand (Always visible) -->
+                <a href="index.html" class="flex items-center justify-center gap-2 mb-10">
+                    <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-hands-bubbles text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-2xl tracking-tight text-slate-900 dark:text-white">Pure<span class="text-teal-600">Home</span></span>
+                </a>
+
+                <div class="mb-8 text-center">
+                    <h1 class="font-heading text-3xl font-bold text-slate-900 dark:text-white mb-2">Create an account</h1>
+                    <p class="text-slate-600 dark:text-slate-400">Join thousands of households reclaiming their time.</p>
+                </div>
+                
+                <form action="dashboard.html" method="GET" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+                        <input type="text" required placeholder="John Doe" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                        <input type="email" required placeholder="john@example.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Phone Number</label>
+                        <input type="tel" required placeholder="(555) 000-0000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
+                            <input type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
+                            <input type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors shadow-sm">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start mt-2">
+                        <div class="flex items-center h-5">
+                            <input id="terms" type="checkbox" required class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500 mt-0.5">
+                        </div>
+                        <label for="terms" class="ml-2 block text-sm text-slate-600 dark:text-slate-400">
+                            I agree to the <a href="#" class="font-medium text-teal-600 hover:underline">Terms of Service</a> and <a href="#" class="font-medium text-teal-600 hover:underline">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg hover:-translate-y-0.5 mt-4">
+                        Create Account
+                    </button>
+                </form>
+                
+                <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+                    Already have an account? <a href="login.html" class="font-bold text-teal-600 hover:text-teal-700 dark:text-teal-400">Sign in</a>
+                </p>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+
