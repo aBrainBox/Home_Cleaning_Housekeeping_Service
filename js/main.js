@@ -1,24 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Theme toggler
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIconLight = document.getElementById('theme-icon-light');
-    const themeIconDark = document.getElementById('theme-icon-dark');
+    const themeToggleBtns = document.querySelectorAll('#theme-toggle, .theme-toggle');
+    const themeIconsLight = document.querySelectorAll('#theme-icon-light, .theme-icon-light');
+    const themeIconsDark = document.querySelectorAll('#theme-icon-dark, .theme-icon-dark');
     
     // Check for saved theme preference or use system preference
     if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
-        if (themeIconDark) themeIconDark.classList.remove('hidden');
-        if (themeIconLight) themeIconLight.classList.add('hidden');
+        themeIconsDark.forEach(icon => icon.classList.remove('hidden'));
+        themeIconsLight.forEach(icon => icon.classList.add('hidden'));
     } else {
         document.documentElement.classList.remove('dark');
-        if (themeIconDark) themeIconDark.classList.add('hidden');
-        if (themeIconLight) themeIconLight.classList.remove('hidden');
+        themeIconsDark.forEach(icon => icon.classList.add('hidden'));
+        themeIconsLight.forEach(icon => icon.classList.remove('hidden'));
     }
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', function() {
-            if (themeIconDark) themeIconDark.classList.toggle('hidden');
-            if (themeIconLight) themeIconLight.classList.toggle('hidden');
+    themeToggleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            themeIconsDark.forEach(icon => icon.classList.toggle('hidden'));
+            themeIconsLight.forEach(icon => icon.classList.toggle('hidden'));
             
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
@@ -28,10 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.setItem('color-theme', 'dark');
             }
         });
-    }
+    });
 
     // RTL toggler
-    const rtlToggleBtn = document.getElementById('rtl-toggle');
+    const rtlToggleBtns = document.querySelectorAll('#rtl-toggle, .rtl-toggle');
     
     // Check for saved RTL preference
     if (localStorage.getItem('dir-preference') === 'rtl') {
@@ -40,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.setAttribute('dir', 'ltr');
     }
 
-    if (rtlToggleBtn) {
-        rtlToggleBtn.addEventListener('click', function() {
+    rtlToggleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
             if (document.documentElement.getAttribute('dir') === 'rtl') {
                 document.documentElement.setAttribute('dir', 'ltr');
                 localStorage.setItem('dir-preference', 'ltr');
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.setItem('dir-preference', 'rtl');
             }
         });
-    }
+    });
 
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -122,5 +122,22 @@ document.addEventListener('DOMContentLoaded', () => {
         sliderHandle.addEventListener('touchstart', () => isDragging = true, {passive: true});
         window.addEventListener('touchend', () => isDragging = false);
         window.addEventListener('touchmove', moveSlider, {passive: true});
+    }
+
+    // Back to Top Button Logic
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     }
 });

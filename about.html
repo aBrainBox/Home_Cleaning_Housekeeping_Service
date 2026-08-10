@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="images/logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | PureHome Cleaning</title>
@@ -49,16 +49,13 @@
     <!-- Header -->
     <header
         class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-2 group">
-                <div
-                    class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-600/30 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-hands-bubbles text-xl"></i>
-                </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 xl:gap-8">
+            <a href="index.html" class="flex items-center gap-2 group flex-shrink-0">
+                <img src="images/logo.png" alt="PureHome Logo" class="w-10 h-10 rounded-xl object-cover group-hover:scale-105 transition-transform shadow-sm">
                 <span class="font-heading font-bold text-xl tracking-tight text-slate-900 dark:text-white">Pure<span
                         class="text-teal-600">Home</span></span>
             </a>
-            <nav class="hidden md:flex items-center gap-8">
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-8">
                 <a href="index.html"
                     class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Home
                     1</a>
@@ -75,31 +72,31 @@
                 <a href="dashboard.html"
                     class="font-medium text-slate-600 hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 transition-colors">Dashboard</a>
             </nav>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 sm:gap-4">
                 <button id="theme-toggle"
-                    class="p-2 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                    class="theme-toggle hidden lg:block p-2 flex-shrink-0 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
                     aria-label="Toggle Dark Mode">
                     <i id="theme-icon-dark" class="fa-solid fa-moon hidden text-lg"></i>
                     <i id="theme-icon-light" class="fa-solid fa-sun text-lg"></i>
                 </button>
                 <button id="rtl-toggle"
-                    class="p-2 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                    class="rtl-toggle hidden lg:block p-2 flex-shrink-0 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
                     aria-label="Toggle RTL">
                     <i class="fa-solid fa-arrow-right-arrow-left text-lg"></i>
                 </button>
                 <a href="signup.html"
-                    class="hidden md:flex items-center gap-2 bg-slate-900 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-lg shadow-slate-900/20 dark:shadow-teal-900/30 hover:-translate-y-0.5">Sign
+                    class="hidden lg:flex items-center gap-2 bg-slate-900 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 text-white px-5 py-2.5 rounded-full font-medium transition-all shadow-lg shadow-slate-900/20 dark:shadow-teal-900/30 hover:-translate-y-0.5">Sign
                     Up</a>
 
                 <button id="mobile-menu-btn"
-                    class="md:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
+                    class="lg:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
                     <i id="menu-icon-open" class="fa-solid fa-bars text-2xl"></i>
                     <i id="menu-icon-close" class="fa-solid fa-xmark text-2xl hidden"></i>
                 </button>
             </div>
         </div>
         <div id="mobile-menu"
-            class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 absolute w-full left-0 top-full shadow-xl">
+            class="hidden lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 absolute w-full left-0 top-full shadow-xl">
             <div class="px-4 py-6 space-y-4 flex flex-col">
                 <a href="index.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Home 1</a>
                 <a href="home-2.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Home 2</a>
@@ -111,6 +108,19 @@
                 <a href="dashboard.html" class="font-medium text-slate-600 dark:text-slate-300 p-2">Dashboard</a>
                 <a href="signup.html"
                     class="text-center bg-teal-600 text-white px-5 py-3 rounded-xl font-medium mt-2 block">Sign Up</a>
+                
+                <!-- Mobile Toggles -->
+                <div class="flex items-center justify-between gap-4 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <button class="theme-toggle flex-1 flex items-center justify-center gap-2 p-3 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl text-slate-600 dark:text-slate-300 font-medium transition-colors">
+                        <i class="theme-icon-dark fa-solid fa-moon hidden"></i>
+                        <i class="theme-icon-light fa-solid fa-sun"></i>
+                        Theme
+                    </button>
+                    <button class="rtl-toggle flex-1 flex items-center justify-center gap-2 p-3 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl text-slate-600 dark:text-slate-300 font-medium transition-colors">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        RTL
+                    </button>
+                </div>
 
             </div>
         </div>
@@ -121,7 +131,7 @@
         <section class="relative overflow-hidden py-20 lg:py-32 border-b border-slate-200 dark:border-slate-800">
             <!-- Background Image -->
             <div class="absolute inset-0">
-                <div class="absolute inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[2px] z-10"></div>
+                <div class="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-[2px] z-10"></div>
                 <img src="https://images.pexels.com/photos/6195118/pexels-photo-6195118.jpeg"
                     alt="Pristine modern living room" class="w-full h-full object-cover">
             </div>
@@ -203,28 +213,28 @@
                 </div>
 
                 <div class="grid md:grid-cols-4 gap-8">
-                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-magnifying-glass-chart"></i>
                         </div>
                         <h4 class="font-bold text-slate-900 dark:text-white mb-2">Nationwide Background Check</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">Every single cleaner undergoes a thorough
                             criminal and background screen.</p>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal"
+                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 100ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-users-viewfinder"></i></div>
                         <h4 class="font-bold text-slate-900 dark:text-white mb-2">In-Person Interviews</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">We assess for professionalism, attitude,
                             and a genuine passion for hospitality.</p>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal"
+                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 200ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-certificate"></i></div>
                         <h4 class="font-bold text-slate-900 dark:text-white mb-2">Extensive Training</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">All hires complete a 2-week training
                             program on our proprietary cleaning standards.</p>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal"
+                    <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 300ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-star"></i></div>
                         <h4 class="font-bold text-slate-900 dark:text-white mb-2">Performance Monitored</h4>
@@ -368,6 +378,12 @@
     <!-- Scripts -->
     <script src="js/main.js"></script>
     <script src="js/booking.js"></script>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="fixed bottom-8 right-8 bg-teal-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-teal-700 hover:scale-110 transition-all duration-300 z-50 opacity-0 translate-y-10 pointer-events-none">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
 </body>
 
 </html>
