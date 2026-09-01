@@ -48,11 +48,11 @@
 
     <!-- Header -->
     <header
-        class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 transition-all duration-300">
+        class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-2 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 xl:gap-8">
             <a href="index.html" class="flex items-center gap-2 group flex-shrink-0">
                 <img src="images/logo.png" alt="PureHome Logo" class="w-10 h-10 rounded-xl object-cover group-hover:scale-105 transition-transform shadow-sm">
-                <span class="font-heading font-bold text-xl tracking-tight text-slate-900 dark:text-white">Pure<span
+                <span class="font-heading font-semibold text-xl tracking-tight text-slate-900 dark:text-white">Pure<span
                         class="text-teal-600">Home</span></span>
             </a>
             <nav class="hidden lg:flex items-center gap-4 xl:gap-8">
@@ -136,17 +136,14 @@
                     alt="Pristine modern living room" class="w-full h-full object-cover">
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center max-w-3xl mx-auto reveal">
-                    <h1
-                        class="font-heading text-4xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-                        We believe your free time <br>is <span class="text-teal-600">precious.</span>
-                    </h1>
-                    <p class="text-lg text-slate-700 dark:text-slate-300 mb-8 font-medium">
-                        PureHome was founded on a simple principle: you shouldn't have to spend your weekends scrubbing
-                        floors. We provide premium, reliable cleaning services so you can focus on what matters most.
-                    </p>
-                </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+                <h1 class="font-heading text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white leading-tight mb-6">
+                    We believe your free time <br>is <span class="text-teal-600">precious.</span>
+                </h1>
+                <p class="text-lg text-slate-700 dark:text-slate-300 max-w-2xl mx-auto font-medium">
+                    PureHome was founded on a simple principle: you shouldn't have to spend your weekends scrubbing
+                    floors. We provide premium, reliable cleaning services so you can focus on what matters most.
+                </p>
             </div>
         </section>
 
@@ -160,7 +157,7 @@
                     </div>
 
                     <div class="w-full lg:w-1/2 reveal" style="transition-delay: 200ms;">
-                        <h2 class="font-heading text-3xl font-bold text-slate-900 dark:text-white mb-6">Setting the New
+                        <h2 class="font-heading text-3xl font-semibold text-slate-900 dark:text-white mb-6">Setting the New
                             Standard in Home Cleaning</h2>
                         <p class="text-slate-600 dark:text-slate-400 mb-8">
                             Most cleaning companies focus merely on removing dirt. At PureHome, we focus on restoring
@@ -175,7 +172,7 @@
                                     <i class="fa-solid fa-list-check text-xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-1">
+                                    <h4 class="font-heading font-semibold text-lg text-slate-900 dark:text-white mb-1">
                                         Meticulous Attention to Detail</h4>
                                     <p class="text-slate-600 dark:text-slate-400 text-sm">We don't just sweep around the
                                         rug. We clean under it. Every corner, baseboard, and ceiling fan gets attention.
@@ -189,7 +186,7 @@
                                     <i class="fa-solid fa-leaf text-xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-1">Safe
+                                    <h4 class="font-heading font-semibold text-lg text-slate-900 dark:text-white mb-1">Safe
                                         & Sustainable Products</h4>
                                     <p class="text-slate-600 dark:text-slate-400 text-sm">We use 100% eco-friendly,
                                         non-toxic products that are highly effective against germs but completely safe
@@ -202,11 +199,35 @@
             </div>
         </section>
 
+        <!-- Stats Section -->
+        <section class="py-20 bg-teal-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-teal-500 reveal">
+                    <div class="px-4">
+                        <div class="font-heading text-4xl md:text-5xl font-semibold text-white mb-2">15k+</div>
+                        <div class="text-teal-100 font-medium">Homes Cleaned</div>
+                    </div>
+                    <div class="px-4">
+                        <div class="font-heading text-4xl md:text-5xl font-semibold text-white mb-2">99.4%</div>
+                        <div class="text-teal-100 font-medium">Approval Rating</div>
+                    </div>
+                    <div class="px-4 hidden md:block">
+                        <div class="font-heading text-4xl md:text-5xl font-semibold text-white mb-2">100%</div>
+                        <div class="text-teal-100 font-medium">Eco-friendly Products</div>
+                    </div>
+                    <div class="px-4 hidden md:block">
+                        <div class="font-heading text-4xl md:text-5xl font-semibold text-white mb-2">2M+</div>
+                        <div class="text-teal-100 font-medium">Hours Saved for Clients</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Professional Team -->
         <section class="py-24 bg-white dark:bg-slate-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <h2 class="font-heading text-3xl font-bold text-slate-900 dark:text-white mb-4">The Top 1% of
+                    <h2 class="font-heading text-3xl font-semibold text-slate-900 dark:text-white mb-4">The Top 1% of
                         Cleaning Professionals</h2>
                     <p class="text-slate-600 dark:text-slate-400">We don't just hire anyone. Our vetting process is
                         famously rigorous because we know we are sending people into your personal space.</p>
@@ -216,28 +237,28 @@
                     <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-magnifying-glass-chart"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">Nationwide Background Check</h4>
+                        <h4 class="font-semibold text-slate-900 dark:text-white mb-2">Nationwide Background Check</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">Every single cleaner undergoes a thorough
                             criminal and background screen.</p>
                     </div>
                     <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 100ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-users-viewfinder"></i></div>
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">In-Person Interviews</h4>
+                        <h4 class="font-semibold text-slate-900 dark:text-white mb-2">In-Person Interviews</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">We assess for professionalism, attitude,
                             and a genuine passion for hospitality.</p>
                     </div>
                     <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 200ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-certificate"></i></div>
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">Extensive Training</h4>
+                        <h4 class="font-semibold text-slate-900 dark:text-white mb-2">Extensive Training</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">All hires complete a 2-week training
                             program on our proprietary cleaning standards.</p>
                     </div>
                     <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl text-center reveal hover:-translate-y-2 hover:shadow-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer"
                         style="transition-delay: 300ms;">
                         <div class="text-teal-600 text-4xl mb-4"><i class="fa-solid fa-star"></i></div>
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">Performance Monitored</h4>
+                        <h4 class="font-semibold text-slate-900 dark:text-white mb-2">Performance Monitored</h4>
                         <p class="text-xs text-slate-600 dark:text-slate-400">We constantly monitor customer ratings to
                             ensure 5-star quality consistently.</p>
                     </div>
@@ -245,34 +266,59 @@
             </div>
         </section>
 
-        <!-- Stats Section -->
-        <section class="py-20 bg-teal-600">
+        <!-- Core Values -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-teal-500 reveal">
-                    <div class="px-4">
-                        <div class="font-heading text-4xl md:text-5xl font-bold text-white mb-2">15k+</div>
-                        <div class="text-teal-100 font-medium">Homes Cleaned</div>
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <h2 class="font-heading text-3xl font-semibold text-slate-900 dark:text-white mb-4">Our Core Values</h2>
+                    <p class="text-slate-600 dark:text-slate-400">The principles that guide every sweep, scrub, and polish we do.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 reveal">
+                        <div class="w-14 h-14 bg-teal-100 dark:bg-teal-900/40 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="font-semibold text-xl text-slate-900 dark:text-white mb-3">Eco-Friendly</h3>
+                        <p class="text-slate-600 dark:text-slate-400">We are committed to using products that protect our planet and keep your family safe from harmful chemicals.</p>
                     </div>
-                    <div class="px-4">
-                        <div class="font-heading text-4xl md:text-5xl font-bold text-white mb-2">99.4%</div>
-                        <div class="text-teal-100 font-medium">Approval Rating</div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 reveal delay-100">
+                        <div class="w-14 h-14 bg-teal-100 dark:bg-teal-900/40 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-semibold text-xl text-slate-900 dark:text-white mb-3">Unwavering Trust</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Trust is our foundation. We respect your home as if it were our own, with strict privacy and security protocols.</p>
                     </div>
-                    <div class="px-4 hidden md:block">
-                        <div class="font-heading text-4xl md:text-5xl font-bold text-white mb-2">100%</div>
-                        <div class="text-teal-100 font-medium">Eco-friendly Products</div>
-                    </div>
-                    <div class="px-4 hidden md:block">
-                        <div class="font-heading text-4xl md:text-5xl font-bold text-white mb-2">2M+</div>
-                        <div class="text-teal-100 font-medium">Hours Saved for Clients</div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 reveal delay-200">
+                        <div class="w-14 h-14 bg-teal-100 dark:bg-teal-900/40 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-hand-sparkles"></i>
+                        </div>
+                        <h3 class="font-semibold text-xl text-slate-900 dark:text-white mb-3">Excellence</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Good isn't good enough. We strive for a flawless finish every single time, backed by our 100% satisfaction guarantee.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Behind the Scenes -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <h2 class="font-heading text-3xl font-semibold text-slate-900 dark:text-white mb-4">Behind the Scenes</h2>
+                    <p class="text-slate-600 dark:text-slate-400">A glimpse into the hard work and dedication of our cleaning professionals.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                    <img src="https://images.pexels.com/photos/6195120/pexels-photo-6195120.jpeg" alt="Cleaning team" class="w-full h-64 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    <img src="https://images.pexels.com/photos/713297/pexels-photo-713297.jpeg" alt="Cleaning supplies" class="w-full h-64 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer md:-translate-y-8">
+                    <img src="https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg" alt="Pristine living room" class="w-full h-64 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    <img src="https://images.pexels.com/photos/4099395/pexels-photo-4099395.jpeg" alt="Cleaning window" class="w-full h-64 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer md:-translate-y-8">
+                </div>
+            </div>
+        </section>
+
         <!-- Final CTA -->
-        <section class="py-24 bg-white dark:bg-slate-900 text-center">
+        <section class="py-24 bg-slate-50 dark:bg-slate-800/50 text-center">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-                <h2 class="font-heading text-3xl font-bold text-slate-900 dark:text-white mb-6">Experience the PureHome
+                <h2 class="font-heading text-3xl font-semibold text-slate-900 dark:text-white mb-6">Experience the PureHome
                     difference</h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-8">Book a cleaning in 60 seconds and see why thousands
                     of households trust us with their sanctuary.</p>
@@ -291,16 +337,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                 <div>
                     <a href="index.html" class="flex items-center gap-2 mb-6">
-                        <div class="w-8 h-8 rounded-lg bg-teal-500 text-white flex items-center justify-center"><i
-                                class="fa-solid fa-hands-bubbles"></i></div>
-                        <span class="font-heading font-bold text-xl tracking-tight text-white">Pure<span
+                        <img src="images/logo.png" alt="PureHome Logo" class="w-8 h-8 rounded-lg object-cover group-hover:scale-105 transition-transform">
+                        <span class="font-heading font-semibold text-xl tracking-tight text-white">Pure<span
                                 class="text-teal-500">Home</span></span>
                     </a>
                     <p class="text-slate-400 text-sm mb-6 leading-relaxed">Premium residential cleaning and housekeeping
                         services dedicated to giving you back your free time.</p>
                 </div>
                 <div>
-                    <h4 class="font-heading font-bold text-white mb-6">Quick Links</h4>
+                    <h4 class="font-heading font-semibold text-white mb-6">Quick Links</h4>
                     <ul class="space-y-4">
                         <li><a href="index.html"
                                 class="text-slate-400 hover:text-teal-400 transition-colors text-sm">Home</a></li>
@@ -316,7 +361,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-heading font-bold text-white mb-6">Contact</h4>
+                    <h4 class="font-heading font-semibold text-white mb-6">Contact</h4>
                     <ul class="space-y-4 text-sm text-slate-400">
                         <li class="flex items-start gap-3"><i
                                 class="fa-solid fa-phone mt-1 text-teal-500"></i><span>(555) 123-4567</span></li>
@@ -328,7 +373,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-heading font-bold text-white mb-6">Follow Us</h4>
+                    <h4 class="font-heading font-semibold text-white mb-6">Follow Us</h4>
                     <div class="flex gap-4">
                         <a href="#"
                             class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-teal-500 hover:text-white transition-all"><i
@@ -338,7 +383,7 @@
                                 class="fa-brands fa-facebook-f"></i></a>
                         <a href="#"
                             class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-teal-500 hover:text-white transition-all"><i
-                                class="fa-brands fa-twitter"></i></a>
+                                class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
             </div>
@@ -365,7 +410,7 @@
                     class="w-16 h-16 bg-teal-100 dark:bg-teal-900/30 text-teal-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
                     <i class="fa-solid fa-calendar-check"></i>
                 </div>
-                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-2">Book Your Cleaning</h3>
+                <h3 class="font-heading text-xl font-semibold text-slate-900 dark:text-white mb-2">Book Your Cleaning</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">Please log in to your dashboard to complete
                     your booking online.</p>
                 <a href="login.html"
@@ -387,3 +432,4 @@
 </body>
 
 </html>
+
