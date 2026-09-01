@@ -140,4 +140,34 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    // Services Filter Logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    if (filterBtns.length > 0 && serviceCards.length > 0) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active classes
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'dark:bg-slate-900', 'text-teal-600', 'dark:text-teal-400', 'font-bold', 'shadow-sm', 'active-filter');
+                    b.classList.add('text-slate-700', 'dark:text-slate-300', 'hover:bg-white/50', 'dark:hover:bg-slate-700', 'font-medium');
+                });
+                
+                // Add active classes to clicked btn
+                btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-teal-600', 'dark:text-teal-400', 'font-bold', 'shadow-sm', 'active-filter');
+                btn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-white/50', 'dark:hover:bg-slate-700', 'font-medium');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                serviceCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
 });

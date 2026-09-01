@@ -128,11 +128,18 @@
 
     <main class="pt-24">
         <!-- Pricing Header & Toggle -->
-        <section class="relative overflow-hidden pt-32 pb-24 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-teal-50 to-white dark:from-slate-800 dark:to-slate-900">
+        <section class="relative overflow-hidden pt-32 pb-24 border-b border-slate-200 dark:border-slate-800">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-white/70 dark:bg-slate-900/70 backdrop-blur-[2px] z-10"></div>
+                <img src="https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg"
+                    alt="Pricing Background" class="w-full h-full object-cover">
+            </div>
+
             <!-- Decorative Elements -->
-            <div class="absolute top-10 left-10 w-24 h-24 bg-teal-200 dark:bg-teal-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob"></div>
-            <div class="absolute top-10 right-10 w-24 h-24 bg-sky-200 dark:bg-sky-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-            <div class="absolute -bottom-8 left-1/2 w-32 h-32 bg-purple-200 dark:bg-purple-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob animation-delay-4000 transform -translate-x-1/2"></div>
+            <div class="absolute top-10 left-10 w-24 h-24 bg-teal-200 dark:bg-teal-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob z-10"></div>
+            <div class="absolute top-10 right-10 w-24 h-24 bg-sky-200 dark:bg-sky-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob animation-delay-2000 z-10"></div>
+            <div class="absolute -bottom-8 left-1/2 w-32 h-32 bg-purple-200 dark:bg-purple-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-70 animate-blob animation-delay-4000 transform -translate-x-1/2 z-10"></div>
 
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-sm font-semibold mb-6">
